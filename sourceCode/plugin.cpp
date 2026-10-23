@@ -463,7 +463,7 @@ void assimpExportShapes(const std::vector<int>& shapeHandles,const char* filenam
     size_t ll=filenameNoExt.find_last_of('.');
     if (ll!=std::string::npos)
         filenameNoExt.resize(ll);
-    C7Vector firstTrInv;
+    CPose firstTrInv;
     for (size_t shapeI=0;shapeI<shapeHandles.size();shapeI++)
     {
         int h=shapeHandles[shapeI];
@@ -473,14 +473,14 @@ void assimpExportShapes(const std::vector<int>& shapeHandles,const char* filenam
             simGetObjectPosition(h,-1,firstTrInv.X.data);
             double q[4];
             simGetObjectQuaternion(h,-1,q);
-            firstTrInv.Q=C4Vector(q[3],q[0],q[1],q[2]);
+            firstTrInv.Q=CQuaternion(q[3],q[0],q[1],q[2]);
             firstTrInv.inverse();
         }
-        C7Vector tr;
+        CPose tr;
         simGetObjectPosition(h,-1,tr.X.data);
         double q[4];
         simGetObjectQuaternion(h,-1,q);
-        tr.Q=C4Vector(q[3],q[0],q[1],q[2]);
+        tr.Q=CQuaternion(q[3],q[0],q[1],q[2]);
         if ((options&512)!=0)
             tr=firstTrInv*tr;
         int visible;
