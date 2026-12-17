@@ -13,7 +13,7 @@
 #include <assimp/postprocess.h>
 #include <assimp/matrix4x4.h>
 #include <assimp/vector3.h>
-#include <simPlusPlus/Plugin.h>
+#include <simPlusPlus-2/Plugin.h>
 #include "config.h"
 #include "plugin.h"
 #include "stubs.h"
@@ -406,7 +406,7 @@ void assimpImportShapes(const char* fileNames,int maxTextures,double scaling,int
             int h=simGroupShapes(&shapeHandlesForThisFile[0],s*int(shapeHandlesForThisFile.size()));
             shapeHandles.push_back(h);
             if ((options&64)!=0)
-                simReorientShapeBoundingBox(h,-1,0);
+                simAlignShapeBB(h,nullptr);
         }
         else
             shapeHandles.insert(shapeHandles.end(),shapeHandlesForThisFile.begin(),shapeHandlesForThisFile.end());
@@ -484,7 +484,7 @@ void assimpExportShapes(const std::vector<int>& shapeHandles,const char* filenam
         if ((options&512)!=0)
             tr=firstTrInv*tr;
         int visible;
-        simGetObjectInt32Param(h,sim_objintparam_visible,&visible);
+        simGetIntProperty(h,"visible",&visible);
         if ( ((options&8)==0)||(visible!=0) )
         {
             int compoundIndex=0;
