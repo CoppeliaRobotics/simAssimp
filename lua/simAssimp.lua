@@ -1,6 +1,7 @@
 local simAssimp = loadPlugin 'simAssimp'
 local sim = require 'sim-2'
 local simUI = require 'simUI'
+local checkargs = require('checkargs-2')
 
 -- @fun importShapesDlg Offers import parameters via dialog, before calling simAssimp.import
 -- @arg string filename The filename (including extension) of the CAD data
@@ -35,11 +36,11 @@ function simAssimp.importShapesDlg(...)
         configUiData = nil
         simUI.destroy(waitUi)
         if res then
-            sim.addLog(sim.verbosity_scriptinfos, "imported mesh(es).")
+            sim.app:logInfo("imported mesh(es).")
         else
-            sim.addLog(sim.verbosity_scripterrors, "error while importing mesh(es).")
+            sim.app:logError("error while importing mesh(es).")
         end
-        sim.announceSceneContentChange()
+        sim.scene:announceChange()
     end
 
     function configUiData.onMaxResolutionChanged(ui, id, newVal)
@@ -225,14 +226,14 @@ function simAssimp.exportShapesDlg(...)
             configUiData = nil
             simUI.destroy(waitUi)
             if res then
-                sim.addLog(sim.verbosity_scriptinfos, "exported shape(s).")
+                sim.app:logInfo("exported shape(s).")
             else
-                sim.addLog(sim.verbosity_scripterrors, "error while exporting shape(s).")
+                sim.app:logError("error while exporting shape(s).")
             end
         else
-            sim.addLog(sim.verbosity_scripterrors, "unsupported file format.")
+            sim.app:logError("unsupported file format.")
         end
-        sim.setObjectSel({})
+        sim.scene.selection = {}
     end
 
     function configUiData.onScalingChanged(ui, id, newVal)
